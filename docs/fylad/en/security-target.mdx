@@ -1,0 +1,181 @@
+---
+slug: /en/fylad/security-target
+title: Fylad Security Target
+description: The Security Target of Fylad version 6.2 covering evaluation scope, component architecture, hardware requirements, and security policies for evaluators and security teams
+keywords: [Fylad, Security Target, TOE, PVM, Sandbox, Share-Folder, MFT, Information Security]
+---
+
+import Callout from '@site/src/components/Callout';
+import ClickableDiagram from '@site/src/components/ClickableDiagram';
+
+# Fylad Security Target
+
+This document is the **Security Target** of the "Fylad — Secure File Transfer System", version 6.2. A Security Target defines the scope, architecture, and security requirements of a product for evaluation and trust building. Its audience is security evaluators, infrastructure architects, and security teams at customer organizations.
+
+## Document Profile
+
+| Item | Value |
+| --- | --- |
+| Document name | Security Target — Fylad |
+| Product name | Fylad — Secure File Transfer System |
+| Product category | Virtualization and secure information transfer |
+| Product version | 6.2 |
+| Document version | 1.1 |
+| Date | Farvardin 1405 (April 2026) |
+| Assurance group | Avid Rayaneh Shahrivar |
+
+## Evaluation Scope
+
+The term TOE, or Target of Evaluation (the scope on which the security evaluation is performed), refers to the entire Fylad product in this document. The product is designed as a Cloud Storage system and consists of three main parts. Each part plays a defined role in the security chain.
+
+### PVM Secure Platform
+
+The first part is the PVM platform, which uses the Qemu-KVM project (a hypervisor — software that runs virtual machines on a server) for virtualization. This platform is commercially available and supported by Red-Hat. It holds the EAL 4+ evaluation certificate (a high assurance level in the Common Criteria standard).
+
+The PVM modules include: the management module, storage management module, user module, logging module, Fylad storage module, and Sandbox module.
+
+### PVM-Manager
+
+The second part is PVM-Manager, a web application (a browser-based program) for managing users and Share-Folders. A Share-Folder (shared folder) is where shared spaces and access rights are defined. The system administrator assigns user access through this interface.
+
+### Fylad Web Application
+
+The third part is the Fylad web application, through which end users manage their files and Share-Folders. A user can upload, download, or delete files. User access is limited strictly to assigned objects.
+
+### TOE Architecture
+
+The diagram below shows how the main components of the evaluation scope fit together.
+
+export const layers = [
+  {
+    nodes: [
+      {
+        id: 'pvmcore',
+        title: 'PVM Core',
+        subtitle: 'Qemu-KVM — EAL 4+ certified',
+        color: '#2563eb',
+      },
+      {
+        id: 'pvmmods',
+        title: 'PVM Modules',
+        subtitle: 'Management, storage, user, logging',
+        color: '#334155',
+      },
+      {
+        id: 'sandboxmod',
+        title: 'Sandbox Module',
+        subtitle: 'Isolated file analysis',
+        color: '#7c4dff',
+      },
+    ],
+  },
+  {
+    nodes: [
+      {
+        id: 'manager',
+        title: 'PVM-Manager',
+        subtitle: 'Users and Share-Folder management',
+        color: '#f59e0b',
+        dependsOn: ['pvmcore', 'pvmmods'],
+      },
+      {
+        id: 'fyladapp',
+        title: 'Fylad Web App',
+        subtitle: 'Upload, download, sharing',
+        color: '#16a34a',
+        dependsOn: ['pvmcore', 'pvmmods', 'sandboxmod'],
+      },
+    ],
+  },
+];
+
+<ClickableDiagram layers={layers} />
+
+## Hardware Requirements
+
+Minimum requirements must be met before deployment. These requirements are defined separately for the PVM core and the web applications.
+
+### PVM Core Requirements
+
+| Item | Minimum |
+| --- | --- |
+| Processor | Intel or AMD 64-bit with hardware virtualization |
+| Memory | 4 GB RAM |
+| Disk space | 10 GB |
+| Network adapters | Two, 100 or 1000 Mbps |
+
+### Web Application Requirements
+
+| Item | Minimum |
+| --- | --- |
+| Processor | Pentium 3 |
+| Memory | 1 GB RAM |
+| Disk space | 50 MB |
+| Network | Connectivity to the PVM Core server |
+| Operating system | Windows 7, 8, or 10 |
+
+<Callout type="info">
+  "Hardware virtualization" is a processor capability that enables isolated execution of virtual machines. Without it, the PVM core cannot run.
+</Callout>
+
+## User Access Levels
+
+After signing in, each user is identified by a workspace and an assigned access level. Access levels divide into three user types. The table below summarizes them.
+
+| User Type | Permissions |
+| --- | --- |
+| Type one | Upload and download files |
+| Type two | Upload, download, and delete sub-folders and files |
+| Type three | Download only |
+
+A type-three user can only receive files and cannot alter content. The administrator can define workspace limits and network and file objects per user. This separation implements the least privilege principle (every user gets only the minimum access they need) in practice.
+
+## Mechanized Share-Folder
+
+Share-Folders are the backbone of Fylad's centralized storage; all documents and data are kept inside the system's internal environment. Every upload, download, and sharing operation is logged and security-checked. The Sandbox engine analyzes and protects sensitive documents.
+
+The flow for inspecting an uploaded file:
+
+1. The file enters the Share-Folder upload queue.
+2. A copy of the file is sent to the Sandbox for analysis.
+3. Antivirus engines scan the file and prioritize the results.
+4. The file is quarantined or sanitized according to Sandbox policies.
+5. After approval, the file becomes available to authorized users.
+
+<Callout type="security">
+  Until the Sandbox analysis and antivirus scan results are in, the file stays unavailable to users. This deliberate delay is the primary defense barrier against malware.
+</Callout>
+
+## Technical Evaluation
+
+The technical evaluation of this document is based on the versioned components of the product. The table below lists the version of each component.
+
+| Component | Version |
+| --- | --- |
+| PVM platform | 6.2 |
+| PVM Manager | 6.2 |
+| Fylad web application | 6.2 |
+
+The Sandbox and antivirus modules are referred to the customer's IT environment. Their final configuration is performed according to the operator's environmental requirements.
+
+## Security Policies and Monitoring
+
+The PVM-Manager administrator can assign three main security policies to Fylad. Together, these policies define access boundaries:
+
+- Defining user access to specific Share-Folders
+- Identifying and separating users
+- Allocating workspaces and Sandboxes to each user
+
+Users see only the data and files assigned to them. On the other side, administrators manage security policies and monitor user activity through PVM. Detailed reports and logs enable incident management and follow-up. Connecting or disconnecting Share-Folders is also done from this console.
+
+<Callout type="tip">
+  User access to Share-Folders is established over HTTPS (the secure version of the web protocol). Administrative and user traffic is therefore always encrypted.
+</Callout>
+
+## Summary
+
+- This Security Target defines the evaluation scope (TOE) of Fylad version 6.2.
+- The product consists of three parts: PVM, PVM-Manager, and the Fylad web application.
+- Minimum hardware requirements are defined separately for the PVM core and the web apps.
+- The quarantine and Sandbox analysis flow prevents infected files from entering the internal network.
+- Access, identification, and workspace allocation policies are managed through PVM-Manager.

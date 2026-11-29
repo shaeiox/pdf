@@ -1,0 +1,239 @@
+---
+slug: /en/fylad/abilities
+title: Fylad Capabilities
+description: A complete tour of Fylad capabilities from file transfer security challenges to multi-gateway architecture, operational features, resilient deployment, and comparisons with similar solutions
+keywords: [Fylad, PVM, Virtual Flash, Multi-Front, Data Diode, Fylad Kiosk, MFT, Secure File Transfer]
+---
+
+import Callout from '@site/src/components/Callout';
+import ClickableDiagram from '@site/src/components/ClickableDiagram';
+
+# Fylad Capabilities
+
+This document walks through the capabilities of the Fylad platform, starting from file transfer security challenges and continuing to architecture, operational features, and deployment options. Fylad is a product of Avid Rayaneh Shahrivar and part of the PVM (Persian VM) ecosystem. Its audience is managers and security architects who want a complete picture of the solution.
+
+## Security Challenges in File Transfer
+
+### Traditional Insecure Channels
+
+Organizations still move files with legacy methods such as Windows Share (Windows file sharing) and USB flash drives. These methods were not designed for today's environments and bypass antivirus tooling with ease. The result is malware ingress and damage to sensitive files in the shortest possible time.
+
+### Control and Visibility Gaps
+
+In many systems, nobody knows exactly which file moved, when, and by whom. That means there is no control over data ingress and egress, and no reliable report for follow-up. After an incident, there is not enough information for analysis either.
+
+### Antivirus Evasion and Social Engineering
+
+Targeted, well-crafted malware operates through social engineering (tricking the user). Such malware knows precisely how to slip past common antivirus engines. Relying on a single, simple antivirus layer therefore guarantees nothing.
+
+## Key Security Strategies
+
+### Centralized Antivirus and Anti-Exfiltration
+
+Instead of scattered antivirus products on user machines, a centralized service should scan every inbound and outbound file with trusted engines. This approach stops malware from spreading across the network.
+
+### Enforcing Least Privilege
+
+Access rights should be defined by "actual need"; every user reaches only the files and paths their job requires. A user who should only view files, for example, must not have delete rights. This principle (Least Privilege) limits human error and abuse.
+
+### Continuous Monitoring and Auditing
+
+Every upload, download, sharing, and deletion operation must be recorded in one centralized store. These records must be stored so they cannot be altered until finally dispositioned. With this approach, every event is traceable and provable.
+
+### Separating the Core Network
+
+File ingress from outside, or egress out of the organization, must travel through controlled and inspected paths. No file crosses the network boundary uninspected. This separation shrinks the attack surface (the total set of points a threat can target) dramatically.
+
+### Limiting Untrusted Services
+
+Use of USB drives and similar services must be limited and controlled. When necessary, files should first enter an inspection system. That system must provide antivirus, Sandbox, and archiving capabilities.
+
+### Backup and Recovery
+
+Backup copies must be kept independently from the primary data to resist ransomware (malware that encrypts data and demands payment for recovery). Recovery must be fast and reliable in crisis conditions.
+
+### Reusable Encryption
+
+Encryption solutions (converting data into ciphertext) must run at every layer with standard, verifiable methods. Organizations can adopt these capabilities in a unified, manageable way.
+
+## Introducing Fylad
+
+Fylad is a cryptographic security solution for enterprise file management and transfer. The platform secures organizational information by creating a centralized, controlled environment. Fylad's goal is to make file transfer stop being a security blind spot.
+
+### Virtual Flash and Workspace
+
+Fylad's key concept is the "Virtual Flash", a dedicated workspace. Each user has a private, managed space that acts like a secure personal flash drive. All documents and data stay inside the organization's internal environment.
+
+### Secure Sharing
+
+Users can share their files with others at clearly defined access levels. Sharing happens on the workspace, and every transfer path is under system oversight. Sensitive data is protected against leaks and malware spread.
+
+### Secure Transfer Channel Between Network Segments
+
+Fylad creates a secure channel for moving files between two virtual network segments (for example, intranet and internet). This channel works without directly connecting the networks. All multi-stage files are checked by trusted antivirus engines and DLP (data loss prevention).
+
+### Multi-Segment Front and Backend Architecture
+
+Fylad supports a multi-segment architecture for separated networks. Each network segment gets its own dedicated Front (access gateway).
+
+- A Front per network; capable of receiving, converting, or transferring data
+- The central Backend; home of data, security services, Multi-AV, and backup
+- The Front-to-Backend path is one-way and encrypted
+- Use of a data diode (Data Diode) to control transfer direction
+
+The diagram below shows this architecture.
+
+export const layers = [
+  {
+    nodes: [
+      {
+        id: 'backend',
+        title: 'Central Backend',
+        subtitle: 'Data, policy, Multi-AV, and Sandbox',
+        color: '#2563eb',
+      },
+    ],
+  },
+  {
+    nodes: [
+      {
+        id: 'diode',
+        title: 'Data Diode',
+        subtitle: 'One-way encrypted transfer',
+        color: '#7c4dff',
+        dependsOn: ['backend'],
+      },
+    ],
+  },
+  {
+    nodes: [
+      {
+        id: 'frontlan',
+        title: 'Internal Front',
+        subtitle: 'Corporate intranet',
+        color: '#ea580c',
+        dependsOn: ['diode'],
+      },
+      {
+        id: 'frontwan',
+        title: 'External Front',
+        subtitle: 'Internet and OT',
+        color: '#ea580c',
+        dependsOn: ['diode'],
+      },
+    ],
+  },
+  {
+    nodes: [
+      {
+        id: 'users',
+        title: 'Users',
+        subtitle: 'Secure access to files',
+        color: '#16a34a',
+        dependsOn: ['frontlan', 'frontwan'],
+      },
+    ],
+  },
+];
+
+<ClickableDiagram layers={layers} />
+
+### Secured File Ingestion and Sanitization
+
+In Fylad's architecture, every file ingress request is routed to the Sandbox (isolated analysis environment). Multi-AV analysis and behavioral inspection determine the file's status. Only after approval may a file enter the internal network. In legacy methods, malware could force its way into the system; Fylad closes that path.
+
+## Fylad Features
+
+Given its operational nature, Fylad creates unified capabilities for security and access management:
+
+- Full replacement of risky paths such as Windows Share and FTP
+- Prevention of malware spread across the system
+- Guaranteed secure transfer between source and destination without direct network connectivity
+- Role definitions and user access levels assigned to workspaces
+- Full access to reports of activity performed in the system
+
+## Operational Capabilities
+
+### File Transfer and Access Management
+
+After secure sign-in (authentication via Active Directory, LDAP, or SSO), the user reaches the list of their workspaces. The owner of each workspace can grant others read (Download) or write (Upload) permission. Public workspaces are also available with adjustable access levels.
+
+### Workspace Management
+
+Workspace creation and assignment require administrator approval. Each workspace can have a defined maximum capacity and allowed file types. The administrator can define roles such as upload, download, remove, storage list, and "upload only".
+
+### Protecting Files with Sandbox
+
+File sanitization and analysis is a major file transfer challenge. In recent Fylad versions, this is handled effectively through Multi-AV and Sandbox integration. Suspicious files are analyzed in a separate space and results are recorded centrally.
+
+### Quotas and Limits
+
+The administrator can define precise quotas and security limits per user or group. These limits cover file size and count, dedicated Sandbox assignment, and allowed formats. Users can view their own limits and quotas in the personal panel.
+
+### Complete Document Oversight
+
+Every user sees a complete report of their own activity from the personal panel: upload, download, delete, rename, and sharing. Reports are searchable with filters for time, operation type, file name, and user. The system administrator also has centralized access to all event reports.
+
+### Audit Logs and SIEM
+
+Logs are stored centrally and immutably and can feed a SIEM (centralized security event analysis system). A Checksum (digital fingerprint) is generated and kept for every file to detect possible changes.
+
+### Fylad Kiosk
+
+Fylad Kiosk is the tool for controlling file ingress and egress from physical media such as USB drives, CD/DVD optical drives, scanners, and other ports. It guarantees that no file enters the system without passing the security filters (Multi-AV, Sandbox, file type control, and logging).
+
+<Callout type="security">
+  Physical media such as USB drives remain among the most common malware entry paths. Fylad Kiosk brings that path under the same control and auditing as every other channel.
+</Callout>
+
+### Resilience and Service Continuity
+
+- Backup and Restore independent of settings, policies, and users, without service interruption (Live Backup)
+- Clustering and High Availability across multiple hosts
+- Replication and Disaster Recovery
+- Archive of backup versions for long-term, secure retention
+
+<Callout type="info">
+  Recovery objectives such as RPO (maximum tolerable data loss) and RTO (maximum tolerable downtime) must be designed to match the organization's requirements.
+</Callout>
+
+## User Environment
+
+The Fylad user interface is designed entirely in Persian and is simple to use. Users can switch between light and dark modes. The environment is adjustable and customizable to match user preference or the organization's visual identity.
+
+## Deployment and Integration
+
+Fylad deploys On-Premises (inside the organization) on Nested Virtualization over VDisk virtual servers. Internal configuration is tailored for reliable connectivity to the internal network. After deployment, users can sign in through Active Directory and create group workspaces. Ultimately, the organization can fully replace its legacy secure file transfer mechanisms (such as Windows Share and FTP) with Fylad.
+
+## Why Fylad? Comparison with Similar Solutions
+
+In legacy solutions such as Windows Share and FTP, files move without centralized control. More secure options exist, but many are expensive, non-domestic, and poorly supported. Fylad delivers secure, controlled, and dependable transfer through one unified architecture.
+
+| Criterion | Fylad | Traditional Solutions |
+| --- | --- | --- |
+| Data model | Internal and private | Public or shared |
+| Hosting | On-premises server | Public cloud or ad-hoc servers |
+| Access control | Full and user-based | None or limited |
+| Malware inspection | Multi-AV and Sandbox | Simple or uncoordinated antivirus |
+| Data leakage | Prevention and DLP | No protection |
+| Policies | User and group policies | No centralized policy |
+| Logging | Centralized, secure, SIEM-ready | Fragmented or absent |
+| Encryption | Full in transit | Limited or none |
+
+<Callout type="success">
+  Fylad delivers both security and user experience together — a combination rarely seen in existing solutions.
+</Callout>
+
+## Key Points
+
+Fylad, as part of the Avid ecosystem, integrates with other products such as PVM, Paylak, and Fylad Kiosk. For the full feature list see [Fylad Features and Capabilities](/docs/en/fylad/features), and for security details see [Fylad Security Target](/docs/en/fylad/security-target). The full market comparison is in [Fylad vs. Common File Transfer Solutions](/docs/en/fylad/comparison).
+
+In information security and virtualization, Fylad is a domestic, dependable, and scalable solution for organizations.
+
+## Summary
+
+- Fylad makes file transfer controlled and secure through the Virtual Flash and dedicated workspaces.
+- The Front/Backend architecture and Data Diode move files between separated networks without direct connectivity.
+- Multi-AV, Sandbox, and DLP stop malware ingress and data leakage.
+- Fylad Kiosk brings physical media such as USB drives under control.
+- On-Premises deployment with Backup, HA, and Disaster Recovery guarantees service continuity.

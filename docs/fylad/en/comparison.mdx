@@ -1,0 +1,261 @@
+---
+slug: /en/fylad/comparison
+title: Fylad vs. Common Enterprise File Transfer Solutions
+description: A comprehensive comparison of the Fylad platform with FTP, Windows Share, Nextcloud, public cloud services, and MFT for choosing a secure enterprise file transfer solution
+keywords: [Fylad, MFT, Secure File Transfer, FTP, Nextcloud, Air-Gap, Windows Share, Enterprise]
+---
+
+import Callout from '@site/src/components/Callout';
+import ClickableDiagram from '@site/src/components/ClickableDiagram';
+
+# Fylad vs. Common Enterprise File Transfer Solutions
+
+File transfer is one of the daily, mission-critical operations inside any organization, and the choice of tool directly shapes security and business continuity. This document compares Fylad — the secure managed file transfer platform from Avid Rayaneh Shahrivar — against the most common solutions on the market. IT managers, security architects, and infrastructure engineers can use it to pick the right approach for their needs.
+
+## Why Secure File Transfer Matters
+
+Files are not just data; they carry confidential documents, contracts, financial records, and personnel dossiers. Every transfer raises key security questions: who sent the file and who received it? Was the file inspected before entering the network, and does its real type match the sender's claim? Can the transfer be traced and proven for both sides?
+
+Without precise answers, every organization is exposed to data leaks, malware, and targeted threats — attacks planned specifically against one organization. Traditional channels such as email attachments, USB drives, FTP, or Windows Share were never designed for this level of control.
+
+<Callout type="security">
+  Legacy protocols such as FTP move data without encryption. Anyone positioned on the network path can read or tamper with the file contents.
+</Callout>
+
+## Surveying Common Approaches
+
+Before comparing Fylad, it helps to know where each common method stands and where its boundaries lie.
+
+### FTP
+
+FTP, or File Transfer Protocol, is one of the oldest ways to move files across a network. In its base form it operates without encryption and is unsuitable for sensitive networks. Safer variants such as SFTP and FTPS (two encrypted flavors of FTP built on SSH and TLS) mitigate eavesdropping to a degree. Even so, FTP still lacks content inspection, centralized logging, and data-loss prevention.
+
+### Windows Share
+
+Windows Share, also known as SMB (the Windows file-sharing protocol), is a common way to share files on internal networks. It integrates with Active Directory (the Windows identity management service) and the Audit feature (event logging). It suits internal teams but has no built-in content control or file security analysis. Its access rights also tend to sprawl out of control, and transfers are hard to trace.
+
+### ownCloud and Nextcloud
+
+Nextcloud and ownCloud (self-hosted file sync and sharing platforms) deliver a cloud-like experience on in-house infrastructure. They support users and groups, encrypted storage, and integration with Active Directory, LDAP (the standard directory protocol), and SSO (single sign-on across systems). Their primary goal is collaboration and sharing, not controlled transfer. As a result, they lack multi-engine antivirus scanning, sandbox analysis, and enterprise-grade data-loss prevention.
+
+### Public Cloud Services
+
+Dropbox, Google Drive, and OneDrive (public cloud storage services) offer excellent user experience and high availability. Their enterprise plans include sharing, sync, Audit, DLP (data loss prevention), and Retention (time-based records keeping). However, data must reside on, or sync with, external cloud infrastructure. For organizations with data sovereignty rules, isolated networks, or an Air-Gap (physical or logical separation from other networks), this option does not fit.
+
+### MFT Solutions
+
+MFT, or Managed File Transfer, is a category of specialized products such as GoAnywhere MFT, Axway MFT, and Progress MOVEit. These products provide automated transfer, event logging, compliance features, and centralized encryption. MFT focuses on the transfer itself, whereas Fylad is a full platform with managed users, groups, and networks. Beyond transfer, Fylad delivers access control, content inspection, and complete auditing in one unified system.
+
+### Specialized Secure Platforms
+
+Egnyte, Tresorit, and Kiteworks (specialized secure file-sharing platforms) offer modern features and strong compliance with international regulations. They provide encryption, data protection, and solid reporting. For Iranian organizations, however, they bring limitations such as sanctions, foreign-currency costs, lack of local hosting, and no domestic support.
+
+## What Is Fylad and What Difference Does It Make
+
+Fylad is a secure, managed file transfer (MFT) platform from Avid Rayaneh Shahrivar. It builds on infrastructure services to create a controlled, traceable, and policy-driven environment for moving files. One of its key concepts is the **workspace**, also called the "Virtual Flash" in product literature. This space acts like a private, secure, managed USB flash drive for each user.
+
+Distinctive features of Fylad:
+
+- Identity integration with SSO, LDAP, and Active Directory
+- File type control, MIME Type (the true content type of a file), size and count limits
+- Multi-AV scanning and isolated analysis (Sandbox)
+- Anti-Data Exfiltration and a multi-gateway architecture (Multi-Front)
+- Fully on-premises deployment (On-Premise) compatible with isolated networks
+
+<Callout type="info">
+  The workspace, or Virtual Flash, gives every user a dedicated, controlled storage area. All uploads, downloads, and sharing activity in that space is logged and inspected by the platform.
+</Callout>
+
+### Where Fylad Sits in the Organization
+
+The diagram below shows Fylad's layers, from networks to users.
+
+export const layers = [
+  {
+    nodes: [
+      { id: 'lan', title: 'Internal Network', subtitle: 'Corporate intranet', color: '#111827' },
+      { id: 'wan', title: 'Internet', subtitle: 'External network', color: '#111827' },
+    ],
+  },
+  {
+    nodes: [
+      { id: 'storage', title: 'Central Storage', subtitle: 'PVM and VDisk', color: '#334155' },
+      {
+        id: 'engines',
+        title: 'Security Engines',
+        subtitle: 'Multi-AV and Sandbox',
+        color: '#7c4dff',
+        dependsOn: ['lan', 'wan'],
+      },
+    ],
+  },
+  {
+    nodes: [
+      {
+        id: 'core',
+        title: 'Fylad Core',
+        subtitle: 'Managed file transfer',
+        color: '#2563eb',
+        dependsOn: ['storage', 'engines'],
+      },
+    ],
+  },
+  {
+    nodes: [
+      {
+        id: 'web',
+        title: 'User Portal',
+        subtitle: 'Workspace and sharing',
+        color: '#16a34a',
+        dependsOn: ['core'],
+      },
+      {
+        id: 'admin',
+        title: 'Admin Panel',
+        subtitle: 'Policy and auditing',
+        color: '#f59e0b',
+        dependsOn: ['core'],
+      },
+    ],
+  },
+];
+
+<ClickableDiagram layers={layers} />
+
+## Comprehensive Comparison Table
+
+The table below gives a high-level picture of the main differences.
+
+| Criterion | Fylad | Nextcloud / ownCloud | Windows Share / FTP | MFT | Public Cloud |
+| --- | --- | --- | --- | --- | --- |
+| Primary goal | Secure managed transfer | Sync and sharing | Internal sharing | Automated transfer | Storage and collaboration |
+| Deployment | Fully on-premises | Self-hosted | In-network | Enterprise | Public cloud |
+| Access control | Full, fine-grained | Good | Limited | Moderate | Good |
+| AD and SSO integration | Yes | Yes | Limited | Yes | Yes |
+| File type control | Full | Limited | None | Limited | Limited |
+| Multi-AV scanning | Yes | Limited | None | Limited | Limited |
+| Sandbox analysis | Yes | None | None | Limited | None |
+| Data loss prevention | Yes | Limited | None | Limited | Cloud DLP |
+| Multi-Front architecture | Yes | None | None | None | None |
+| Air-Gap support | Yes | None | None | Limited | None |
+| Auditing and reporting | Full and centralized | Limited | Limited | Transfer-focused | Good |
+| User experience | Persian-first and simple | Good | Simple | Technical | Excellent |
+| Cost and support | Domestic and local | Free or paid support | In-house | Expensive | FX and sanctions risk |
+
+## The Security Perspective
+
+The main difference between Fylad and other solutions is its "processed file" approach. No file enters the network unless it is controllable, analyzable, traceable, and — when needed — quarantinable.
+
+In FTP and Windows Share, a simple antivirus policy usually runs on the server or client. Nextcloud can integrate ClamAV (an open-source antivirus), but processing remains fragmented rather than enterprise-centralized. MFT products secure the "transfer", not the "delivered file" itself.
+
+Fylad closes this gap with Multi-AV, Sandbox, MIME Type control, and size and count limits. The goal is that no inbound file — from outside the network, the internet, a business partner, or another network — can endanger the internal network.
+
+<Callout type="security">
+  A "processed file" is one that has passed through several security filters before delivery to the recipient. This approach is the main differentiator between Fylad and transfer-only tools.
+</Callout>
+
+## Control and Oversight
+
+In traditional solutions, controls either do not exist or stop at the account and Permission level (access rights granted to a user). Windows Share fares better than FTP here, yet still falls short of fine-grained policy enforcement.
+
+Fylad can define policies per user, group, transfer method, file type, MIME Type, size, count, source, and destination. Even the result of content inspection can factor into the final transfer decision. Instead of "everyone can access every file", the path of each file is governed with fine-grained rules.
+
+## Logging and Auditing
+
+After a security incident, the real question is not "was a file transferred?". The real question is "who moved which file, from where to where, and when?". You also need to know whether the file was inspected beforehand and whether it changed in transit.
+
+In the Audit area, MFT products generally record transfer events. Fylad goes further with "security auditing of the delivered file": upload, download, sharing, deletion, quarantine, scan results, and sandbox analysis results. This level of detail is vital for security and compliance teams.
+
+## Isolated Networks, Air-Gap, and Secure Gateways
+
+One of Fylad's most important differentiators is its design for isolated, multi-segment networks. In many sensitive organizations, internal, industrial (OT), and internet networks are separated and direct connectivity is forbidden.
+
+In such environments, file transfer must pass through a controlled channel that is both inspectable and traceable. Fylad preserves this separation with a Multi-Front architecture and one-way encrypted gateways (Data Diode or CryptoGateway). All transfer events are logged so they can be proven later.
+
+## User Experience
+
+User experience is a core challenge in security tooling; if the tool is not simple, users find unsafe workarounds. FTP is unfriendly to ordinary users, and Windows Share only works inside the internal network. Cloud services feel great but lack the security depth sensitive organizations require.
+
+Fylad delivers a simple, unified experience: sign in, open the workspace, and share a file in a few clicks. Users can send and receive files without a VPN (Virtual Private Network). A Persian user interface, light and dark themes, and a personal panel make the experience comfortable for Iranian users.
+
+## Which Solution Should You Choose
+
+The choice must follow the organization's real needs, not tool popularity.
+
+| Organizational Need | Suitable Solution |
+| --- | --- |
+| Simple, limited file transfer between systems | SFTP / FTPS or entry-level MFT |
+| Internal file sharing among colleagues | Windows Share with strict policies |
+| Personal and team sync and sharing | Nextcloud / ownCloud |
+| Collaboration on public cloud services | Dropbox / Google Drive / OneDrive |
+| Automated enterprise file transfer | MFT |
+| File transfer among users and sensitive networks | Fylad |
+| Controlled ingress and egress with Multi-AV and Sandbox | Fylad with Multi-Front and Air-Gap |
+
+## When Fylad Is the Right Choice
+
+Fylad is the right choice when "file transfer" is not just a technical operation but also a matter of security and accountability. Clear signals include:
+
+- Data must stay within the organization's internal boundaries.
+- File transfer happens between isolated or separated networks.
+- Inbound files from the internet or external networks must be controlled and inspected.
+- Outbound files must be encrypted, traceable, and verifiable.
+- The organization faces strict security or regulatory standards.
+- Files must be scanned by multiple antivirus engines and a Sandbox.
+- The real file type (MIME Type) must match the sender's claim.
+- Users must be able to audit their own transfers.
+- Integration with Active Directory, LDAP, or SSO is mandatory.
+- Centralized administration, auditing, and reporting are required.
+
+<Callout type="tip">
+  If your organization operates in sensitive sectors such as energy, finance, defense, or industrial networks, evaluate Fylad more seriously. These sectors benefit the most from Air-Gap and Multi-Front.
+</Callout>
+
+## Fylad in the Avid Ecosystem
+
+Fylad is one of the products of Avid Rayaneh Shahrivar, built on the PVM or Persian VM platform (the group's secure virtualization foundation). This platform integrates with management modules, VDisk storage, and the Paylak development portal. Fylad also works alongside "Fylad Kiosk" (controlled file ingress and egress from physical media).
+
+This integration means an organization can manage virtualization, storage, and secure file transfer inside one coherent ecosystem. For technical details, see [Fylad Features and Capabilities](/docs/en/fylad/features) and [Fylad Security Target](/docs/en/fylad/security-target).
+
+## Frequently Asked Questions
+
+### How does Fylad differ from FTP?
+
+Fylad is a secure managed file transfer platform, not merely a transfer protocol. It adds Multi-AV, Sandbox, access control, and security logging that FTP does not have.
+
+### Is Fylad a NAS?
+
+No. Fylad goes beyond a Network-Attached Storage device and is designed for controlled, sensitive projects.
+
+### How does Fylad differ from Nextcloud?
+
+Nextcloud is a collaboration and sharing platform; Fylad is a dedicated secure file transfer system with workspace, Multi-AV, Sandbox, MIME Type control, and Multi-Front.
+
+### Is Fylad suitable for Air-Gapped networks?
+
+Yes. Fylad is designed for controlled file transfer between isolated networks and provides a secure, inspectable channel between them.
+
+### Why do Multi-AV and Sandbox matter?
+
+Targeted malware often slips past a single antivirus engine. A Sandbox runs suspicious files in an isolated environment, and Multi-AV raises the detection rate sharply.
+
+### What is the role of Multi-Front and CryptoGateway?
+
+This architecture serves segmented networks. Multiple gateways (Fronts) with one-way encrypted channels make secure transfer between separated segments possible.
+
+## Sources for Further Reading
+
+- RFC 2577 and RFC 2228 — FTP security extensions and threats
+- Microsoft Learn — File Share Audit and centralized audit policies
+- Nextcloud documentation — LDAP, SSO, and antivirus for files
+- GoAnywhere MFT documentation — auditing and managed file transfer
+- Egnyte, Tresorit, and Kiteworks documentation — secure sharing, encryption, and auditing
+- Microsoft Purview — data loss prevention in Microsoft 365
+
+## Summary
+
+- Fylad is an MFT platform that unifies file transfer with access control, content inspection, and complete auditing.
+- Solutions like FTP and Windows Share fall short in sensitive environments and lack content control.
+- Multi-AV, Sandbox, and data-loss prevention set Fylad apart from transfer-only tools.
+- Fylad is designed for isolated networks with Air-Gap, Data Diode, and Multi-Front.
+- The final choice must follow real organizational needs; the quick-pick table in this document is a good starting point.

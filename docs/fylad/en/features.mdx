@@ -1,0 +1,280 @@
+---
+slug: /en/fylad/features
+title: Fylad Feature Sheet and Capabilities
+description: The complete feature list of the Fylad platform covering user and access management, workspace, transfer control, file security, logging, and resilient deployment for IT teams
+keywords: [Fylad, MFT, Multi-AV, Sandbox, Multi-Front, Air-Gap, Product Features, Secure File Transfer]
+---
+
+import Callout from '@site/src/components/Callout';
+import ClickableDiagram from '@site/src/components/ClickableDiagram';
+
+# Fylad Feature Sheet and Capabilities
+
+This document is the technical datasheet of the Fylad platform and its complete feature list — from user and access management to workspace, transfer control, file security, and resilient deployment. Its audience is IT teams, architects, and technical evaluators who need to know exactly what they get. Fylad is a secure managed file transfer (MFT) platform from Avid Rayaneh Shahrivar.
+
+## Core Product Features
+
+Fylad is the fastest, most centralized way to securely receive and distribute files inside the organization. Traditional methods such as FTP, Windows Share, and USB flash drives are usually used without control or auditing. Fylad replaces those paths with one centralized system.
+
+Key capabilities:
+
+- Dedicated workspace for every user, team, or organizational unit
+- Private encrypted storage inside the organization's own environment
+- Control and oversight of every file ingress and egress path
+- Design suited to sensitive networks with strict security requirements
+
+## User and Access Management
+
+Fylad provides centralized authentication and user management. Authentication means making sure each user really is who they claim to be.
+
+- Integration with Active Directory and LDAP for unified user management
+- SSO support for single sign-on across multiple systems
+- Local user accounts managed inside the platform itself
+- User groups and group membership assignment
+- Role definitions with per-role access levels
+- ACL-based access control (an access control list) for files and workspaces
+- Fine-grained levels: view, upload, download, share, delete, and rename
+
+## End-User Capabilities
+
+The Fylad user environment is a web portal available without installing any software. The user signs in through a browser and reaches their workspace.
+
+- Fully Persian user interface with language switching
+- Light and dark themes to match user preference
+- Personal panel with an overview of activity and quotas
+- Complete personal activity reports (upload, download, delete, rename, sharing)
+- Send and receive files without a VPN
+- Access to external services through the "Virtual Flash" without a separate password
+
+<Callout type="tip">
+  Self-service lets users track their own transfers. This reduces support load and increases user trust.
+</Callout>
+
+## Admin Panel Capabilities
+
+The admin panel is Fylad's centralized console for system administrators. Every part of the system — users, policies, files, and reports — is controlled from here.
+
+- Six languages for the management interface
+- Create, edit, and delete users and groups
+- Define operational and security policies per user, group, transfer method, and file type
+- Manage suspicious and quarantined files
+- Set size, count, and format limits for uploads and downloads
+- Precise access level control over files and workspaces
+- Statistical and operational dashboards for decision-making
+
+## Workspace and Storage Management
+
+The workspace is the storage core of Fylad and behaves like a secure personal flash drive. Each user has a dedicated space that the administrator can quota-manage.
+
+- Dedicated workspace for every user
+- Shared team workspaces with role-appropriate access levels
+- Public Flash — a common area with adjustable access for all users
+- Per-user or per-group storage quota, adjustable by the administrator
+- The Owner concept for every workspace; the owner can change others' access
+- Share Storage — shared storage with tiered access levels
+- Internal retention and backup of all files and data
+- Administrator-defined allowed file types
+- Group workspaces for larger sets of users
+
+## Upload, Download, and Transfer Control
+
+Fylad governs every transfer operation with fine-grained rules — from file size to the file's true content type.
+
+- File size caps for upload and download
+- File count limits per upload or download operation
+- Allowed and blocked formats for file ingress and egress
+- True file type verification via MIME Type compared with the declared Header
+- Control of allowed and blocked transfer methods
+- Source and destination policies per network, user, or group
+- Policy enforcement before upload or download
+- Support for Password Protected (encrypted) files with password entry
+
+<Callout type="warning">
+  MIME Type checking blocks the "extension disguise" trick. An executable sent with an image extension, for example, is detected and stopped.
+</Callout>
+
+## Secure File Sharing
+
+Sharing in Fylad is always accountable; the file owner specifies exactly who gets what, and for how long.
+
+- Share files with specific users or groups
+- Read/Write and Read Only access levels
+- Time limits on every share
+- Revocation of any share at any moment by the owner or administrator
+- Secure, authenticated share links
+- Security policies (Multi-AV and Sandbox) applied even to shares
+
+## File Security: Multi-AV and Sandbox
+
+This section is the security heart of Fylad. Every inbound and outbound file passes several inspection layers before delivery.
+
+Multi-AV means simultaneous scanning with multiple trusted antivirus engines (two standard engines, expandable as needed). Engine types and counts are adjustable per the organization's security policies.
+
+A Sandbox (isolated analysis environment) executes and examines suspicious files away from the main network. The analysis result classifies the file as clean, infected, or suspicious. Infected or suspicious files are quarantined and stay inaccessible until finally dispositioned.
+
+- Behavioral file analysis from commodity malware to targeted attacks (APT)
+- Full recording of scan and analysis results in system reports
+- Dedicated Sandbox deployment; the number of Sandbox instances is independent of user count
+
+<Callout type="security">
+  A single antivirus engine is not enough; targeted malware is often engineered to slip past one specific engine. Multi-AV raises detection rates sharply.
+</Callout>
+
+## Transfer Between Isolated Networks, Air-Gap, and CryptoGateway
+
+For organizations with separated networks — intranet, internet, and industrial networks (OT) — Fylad creates a secure file transfer channel. Each of these networks is separated virtually or physically, an arrangement called an Air-Gap.
+
+- Full control of file ingress and egress between networks with oversight and policy
+- Use of a data diode (Data Diode or CryptoGateway) for one-way, controlled transfer
+- Hard prevention of malware infiltration from infected or untrusted networks
+- Complete logging of every transfer: sender, recipient, destination, time, and status
+
+### Multi-Segment Transfer Architecture
+
+The diagram below traces the file path from separated networks to user workspaces.
+
+export const layers = [
+  {
+    nodes: [
+      { id: 'intranet', title: 'Intranet', subtitle: 'Internal network', color: '#111827' },
+      { id: 'internet', title: 'Internet', subtitle: 'External network', color: '#111827' },
+      { id: 'ot', title: 'OT Network', subtitle: 'Sensitive industrial zones', color: '#111827' },
+    ],
+  },
+  {
+    nodes: [
+      {
+        id: 'diode',
+        title: 'Data Diode',
+        subtitle: 'CryptoGateway — direction control',
+        color: '#7c4dff',
+        dependsOn: ['intranet', 'internet', 'ot'],
+      },
+    ],
+  },
+  {
+    nodes: [
+      {
+        id: 'multiav',
+        title: 'Multi-AV',
+        subtitle: 'Multi-engine antivirus scan',
+        color: '#7c4dff',
+        dependsOn: ['diode'],
+      },
+      {
+        id: 'sandbox',
+        title: 'Sandbox',
+        subtitle: 'Isolated analysis',
+        color: '#7c4dff',
+        dependsOn: ['diode'],
+      },
+    ],
+  },
+  {
+    nodes: [
+      {
+        id: 'core',
+        title: 'Fylad Core',
+        subtitle: 'Policies and transfer',
+        color: '#2563eb',
+        dependsOn: ['multiav', 'sandbox'],
+      },
+    ],
+  },
+  {
+    nodes: [
+      {
+        id: 'workspace',
+        title: 'Workspace',
+        subtitle: 'Workspace and Share Storage',
+        color: '#334155',
+        dependsOn: ['core'],
+      },
+      {
+        id: 'portal',
+        title: 'User Portal',
+        subtitle: 'Upload and sharing',
+        color: '#16a34a',
+        dependsOn: ['core'],
+      },
+    ],
+  },
+];
+
+<ClickableDiagram layers={layers} />
+
+## Multi-Front Technology
+
+Multi-Front is a technology designed for segmented networks. Instead of a single entry point, multiple access gateways (Fronts) are defined for different networks.
+
+- One Front per network or group of networks with its own security level
+- One-way encrypted communication between each Front and the Backend (the central core)
+- Full isolation between Fronts; none has direct access to another
+- Centralized user and policy management in the Backend
+- Load balancing across multiple Fronts for higher resilience
+- Critical data always stays centralized and secure in the Backend
+
+## Policy-Based Management and Control
+
+A Policy in Fylad is a rule defining who can move what, how, and to where. All policies are defined and enforced centrally in the admin panel.
+
+- Policies based on user and group
+- Policies based on file type and allowed formats
+- Policies based on size, count, and transfer method
+- Policies based on source and destination (network or user)
+- Control of upload, download, sharing, and deletion operations
+- Centralized, uniform policy enforcement across the platform
+
+## Encryption and Secure Authentication
+
+Fylad encrypts data before transfer (converting it into ciphertext to prevent misuse). The transfer design is "fully identified"; sender and recipient are always known and provable. This suits sensitive networks with demanding security requirements.
+
+## Logging and Auditing
+
+Fylad records every event centrally and precisely — from a single file upload to the Sandbox analysis result.
+
+- Logging of upload, download, sharing, deletion, rename, and file changes
+- Logging of user, time, size, and status for every file
+- Logging of access rights and their changes (grant, revoke)
+- Logging of antivirus scan and Sandbox analysis results per file
+- Full logging of inter-network transfers: sender, recipient, destination, time
+- Personal report viewing from the user's own panel
+- Centralized administrative reports for all system activity
+- Checksum generation (a file's digital fingerprint) for change detection
+- Report export in standard formats
+- SIEM integration (centralized security event analysis) for real-time alerts
+
+## Management Console
+
+The Fylad web console is the centralized environment for managing the whole system. Administrators manage users, groups, files, and alerts through it. Integration with Paylak (Avid's product development and management portal) enables unified management.
+
+## Deployment, Backup, and Resilience
+
+Fylad deploys On-Premises (fully hosted inside the organization), and no data leaves the internal environment.
+
+- Deployment on virtual servers with Nested Virtualization (virtualization inside a virtual machine)
+- Deployment on the PVM platform is one of the recommended options
+- Deployment on VDisk servers for better availability
+- Backup and Restore independent of system settings
+- High Availability (HA) and Clustering for service continuity
+- Data Replication and Disaster Recovery
+- Scalability as users and data volume grow
+
+## Security Features at a Glance
+
+| Feature | Function |
+| --- | --- |
+| Centralized channels | Eliminates unmanaged, invisible transfer paths |
+| Event logging | Full traceability of operations and policy enforcement |
+| Multi-AV and Sandbox | Blocks malware at the door |
+| Data loss prevention | Protects sensitive internal data |
+| Encryption | Protects data in transit |
+| Multi-segment architecture | Secure transfer between separated networks |
+
+## Summary
+
+- Fylad provides secure, centralized storage through dedicated workspaces and Share Storage.
+- User, role, and access management integrates with Active Directory, LDAP, and SSO.
+- Multi-AV, Sandbox, and MIME Type control stop malware and disguised files.
+- Multi-Front and Data Diode enable secure transfer between isolated networks.
+- Complete logging, SIEM integration, and on-premises deployment cover the needs of sensitive organizations.
